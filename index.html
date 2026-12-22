@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy Campus Hub — Login & Multi-Page Prototype (Team LMR)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= AUTH VIEW (LOGIN / REGISTER) ================= -->
+  <div id="authView" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-left">
+        <div class="brand-logo lg">S</div>
+        <h1>Swiggy <span>Campus Hub</span></h1>
+        <p class="auth-tagline">Group Ordering + Budget Meals + Zero-Miss Order Protection</p>
+        <div class="auth-food-collage">
+          <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80" alt="Biryani" />
+          <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=400&q=80" alt="Paneer Roll" />
+          <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=400&q=80" alt="South Indian Meals" />
+          <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&q=80" alt="Sandwich" />
+        </div>
+        <div class="auth-team">Team LMR • Rubhavashni LR & Muthamil E • KRCE</div>
+      </div>
+
+      <div class="auth-right">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabLoginBtn" onclick="switchAuthTab('login')">Login</button>
+          <button class="auth-tab" id="tabRegisterBtn" onclick="switchAuthTab('register')">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+          <h2>Welcome Back!</h2>
+          <p class="muted">Sign in to access your hostel CravePools, BudgetBite pass & OrderSure.</p>
+          <div class="form-group">
+            <label for="loginEmail">College Email</label>
+            <input type="email" id="loginEmail" placeholder="student@krce.ac.in" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Login to Campus Hub →</button>
+          <div class="demo-hint">
+            Tip: Register a new student account or enter any email & password for quick demo login.
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+          <h2>Create Student Account</h2>
+          <p class="muted">Register with your hostel block to unlock ₹0 pooled delivery.</p>
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" placeholder="e.g. Rubhavashni LR" required />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">College Email</label>
+            <input type="email" id="regEmail" placeholder="e.g. rubha@krce.ac.in" required />
+          </div>
+          <div class="form-group">
+            <label for="regBlock">Hostel Block / Drop Zone</label>
+            <select id="regBlock">
+              <option value="Block A">Block A Gate Rack</option>
+              <option value="Block B">Block B Gate Rack</option>
+              <option value="Girls Hostel">Girls Hostel Gate</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Create Password</label>
+            <input type="password" id="regPassword" placeholder="Min. 4 characters" minlength="4" required />
+          </div>
+          <button type="submit" class="btn btn-teal full-width">Register & Enter Campus Hub →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN APP VIEW (MULTIPLE PAGES) ================= -->
+  <div id="appView" class="app-wrapper" style="display: none;">
+
+    <!-- Sticky Navbar -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <div class="brand" onclick="navigateTo('home')" style="cursor:pointer;">
+          <div class="brand-logo">S</div>
+          <div>
+            <div class="brand-name">Swiggy <span>Campus Hub</span></div>
+            <div class="brand-sub" id="navUserGreeting">Welcome, Student • Block A</div>
+          </div>
+        </div>
+
+        <nav class="nav-links" id="mainNav">
+          <button class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</button>
+          <button class="nav-link" data-page="cravepools" onclick="navigateTo('cravepools')">CravePools</button>
+          <button class="nav-link" data-page="budgetbite" onclick="navigateTo('budgetbite')">BudgetBite</button>
+          <button class="nav-link" data-page="ai" onclick="navigateTo('ai')">AI Concierge</button>
+          <button class="nav-link" data-page="ordersure" onclick="navigateTo('ordersure')">OrderSure</button>
+        </nav>
+
+        <div class="nav-actions">
+          <select id="globalBlock" class="block-picker" aria-label="Select Hostel Block">
+            <option value="Block A">📍 Block A</option>
+            <option value="Block B">📍 Block B</option>
+            <option value="Girls Hostel">📍 Girls Hostel</option>
+          </select>
+          <button class="cart-pill" id="openCartBtn">🛒 Cart <span id="cartCount">0</span></button>
+          <button class="btn-logout" onclick="handleLogout()">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========== PAGE 1: HOME ========== -->
+    <main id="page-home" class="page active">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="badge-pill">Swiggy Food for Thought Challenge 2.0</span>
+            <h1>Save More. Eat Better.<br /><span class="gradient-text">Order with Confidence.</span></h1>
+            <p class="hero-lead">
+              Your all-in-one campus food hub: pool hostel orders for <strong>₹0 delivery</strong>,
+              lock <strong>~₹99–₹120 BudgetBite meals</strong>, build carts with <strong>AI Concierge (MCP)</strong>,
+              and stay protected by <strong>OrderSure</strong>.
+            </p>
+            <div class="hero-cta-row">
+              <button class="btn btn-primary" onclick="navigateTo('cravepools')">Join Live CravePool →</button>
+              <button class="btn btn-glass" onclick="navigateTo('ordersure')">Open OrderSure Guard</button>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-card-top">
+              <span class="live-dot"></span>
+              <span>LIVE HOSTEL BATCH DROP</span>
+              <span class="timer-pill" id="heroTimer">14:22</span>
+            </div>
+            <h3 id="heroDropTitle">Block A • 11:30 PM Night Crave</h3>
+            <p class="muted">Join friends in your hostel block to unlock ₹0 delivery & UPI split links.</p>
+            <div class="progress-track">
+              <div class="progress-bar" id="heroProgress" style="width: 75%;"></div>
+            </div>
+            <div class="progress-meta">
+              <span><strong id="heroJoined">3</strong> / 4 students joined</span>
+              <span class="teal-text">₹0 Delivery Unlocked!</span>
+            </div>
+            <button class="btn btn-teal full-width" onclick="navigateTo('cravepools')">Explore Pool Dishes →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section-pad">
+        <h2 class="page-heading">Popular Campus Favorites</h2>
+        <div class="food-gallery-grid">
+          <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80" alt="Veg Mini Biryani" />
+            <div class="photo-card-body">
+              <span class="tag-pill teal-bg">₹105 • BudgetBite</span>
+              <h3>Hyderabadi Veg Mini Biryani</h3>
+              <p class="muted">Served hot with raita • 1:00 PM Drop</p>
+              <button class="btn btn-primary btn-sm full-width" onclick="addDish('Veg Mini Biryani', 105)">+ Add to Pool & Cart</button>
+            </div>
+          </div>
+          <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80" alt="Paneer Tikka Roll" />
+            <div class="photo-card-body">
+              <span class="tag-pill orange-bg">₹130 • CravePool Fav</span>
+              <h3>Paneer Tikka Roll</h3>
+              <p class="muted">Rollsking • Wrapped fresh for batch drop</p>
+              <button class="btn btn-primary btn-sm full-width" onclick="addDish('Paneer Tikka Roll', 130)">+ Add to Pool & Cart</button>
+            </div>
+          </div>
+          <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80" alt="Masala Dosa" />
+            <div class="photo-card-body">
+              <span class="tag-pill blue-bg">₹99 • Daily Pass</span>
+              <h3>Crispy Masala Dosa Combo</h3>
+              <p class="muted">With chutney & sambar • 8:30 PM Drop</p>
+              <button class="btn btn-primary btn-sm full-width" onclick="addDish('Masala Dosa Combo', 99)">+ Add to Pool & Cart</button>
+            </div>
+          </div>
+          <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80" alt="Club Sandwich" />
+            <div class="photo-card-body">
+              <span class="tag-pill purple-bg">₹120 • Night Crave</span>
+              <h3>Grilled Club Sandwich</h3>
+              <p class="muted">Campus Cafe • 11:30 PM Drop</p>
+              <button class="btn btn-primary btn-sm full-width" onclick="addDish('Grilled Club Sandwich', 120)">+ Add to Pool & Cart</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== PAGE 2: CRAVEPOOLS ========== -->
+    <main id="page-cravepools" class="page">
+      <section class="container section-pad">
+        <div class="section-head">
+          <div>
+            <span class="kicker teal-bg">PAGE 02 • GROUP ORDERING</span>
+            <h2>CravePools — Hostel Batch Drops</h2>
+            <p class="muted">Select a drop window, inspect active hostel orders, and add your dish with automatic individual UPI split links.</p>
+          </div>
+          <div class="window-tabs" id="windowTabs">
+            <button class="tab-btn active" data-window="1:00 PM Lunch">1:00 PM Lunch</button>
+            <button class="tab-btn" data-window="8:30 PM Dinner">8:30 PM Dinner</button>
+            <button class="tab-btn" data-window="11:30 PM Night Crave">11:30 PM Night Crave</button>
+          </div>
+        </div>
+
+        <div class="section-card pool-grid">
+          <div>
+            <h3 class="sub-heading">Active Members — <span id="activePoolWindow">1:00 PM Lunch</span> (<span id="poolBlockName">Block A</span>)</h3>
+            <div id="poolMembersContainer" class="member-list"></div>
+            <div class="split-summary">
+              <div>Combined Pool AOV: <strong id="poolTotalAmount">₹450</strong></div>
+              <div class="teal-text">Delivery Fee: <strong>₹0</strong> (Saved ~₹45/student)</div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="sub-heading">Quick Add with Food Photos</h3>
+            <div class="quick-dish-list">
+              <div class="dish-item">
+                <img class="dish-thumb" src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=200&q=80" alt="Roll" />
+                <div class="dish-info">
+                  <strong>Paneer Tikka Roll</strong>
+                  <span>Rollsking • Ready for batch</span>
+                </div>
+                <button class="btn btn-sm btn-primary" onclick="addDish('Paneer Tikka Roll', 130)">+ ₹130</button>
+              </div>
+              <div class="dish-item">
+                <img class="dish-thumb" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=200&q=80" alt="Biryani" />
+                <div class="dish-info">
+                  <strong>Veg Mini Biryani + Raita</strong>
+                  <span>Biryani Blues • Hot sealed</span>
+                </div>
+                <button class="btn btn-sm btn-primary" onclick="addDish('Veg Mini Biryani', 105)">+ ₹105</button>
+              </div>
+              <div class="dish-item">
+                <img class="dish-thumb" src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=200&q=80" alt="Sandwich" />
+                <div class="dish-info">
+                  <strong>Grilled Club Sandwich</strong>
+                  <span>Campus Cafe • Crowd fav</span>
+                </div>
+                <button class="btn btn-sm btn-primary" onclick="addDish('Grilled Club Sandwich', 120)">+ ₹120</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== PAGE 3: BUDGETBITE ========== -->
+    <main id="page-budgetbite" class="page">
+      <section class="container section-pad">
+        <div class="section-head">
+          <div>
+            <span class="kicker blue-bg">PAGE 03 • FIXED-PRICE PASSES</span>
+            <h2>BudgetBite — Predictable Daily Student Meals</h2>
+            <p class="muted">Weekly and monthly campus passes (~₹99–₹120/meal) with zero surprise delivery charges.</p>
+          </div>
+          <div class="window-tabs">
+            <button class="tab-btn active" id="weeklyPassBtn" onclick="setPassType('weekly')">Weekly Pass</button>
+            <button class="tab-btn" id="monthlyPassBtn" onclick="setPassType('monthly')">Monthly Pass</button>
+          </div>
+        </div>
+
+        <div class="pass-banner">
+          <div>
+            <h3 id="passHeading">5-Day Student Lunch Pass</h3>
+            <p id="passDesc">Fixed price at ~₹99–₹120/meal • Includes 1:00 PM Gate Drop & weekend Dineout streak points.</p>
+          </div>
+          <div class="pass-price-box">
+            <div class="big-price" id="passPrice">₹499</div>
+            <button class="btn btn-primary" onclick="activateBudgetPass()">Activate Pass</button>
+          </div>
+        </div>
+
+        <div class="meal-grid" id="mealGrid"></div>
+      </section>
+    </main>
+
+    <!-- ========== PAGE 4: AI CONCIERGE (MCP) ========== -->
+    <main id="page-ai" class="page">
+      <section class="container section-pad">
+        <div class="section-card dark-section">
+          <div class="section-head">
+            <div>
+              <span class="kicker purple-bg">PAGE 04 • SWIGGY MCP</span>
+              <h2>Swiggy AI Concierge</h2>
+              <p class="muted-light">Describe your budget and hostel group in plain English. Simulated MCP tools build the cart & split automatically.</p>
+            </div>
+          </div>
+
+          <div class="ai-layout">
+            <div class="prompt-chips">
+              <div class="chip-label">Try a quick prompt:</div>
+              <button class="chip" onclick="usePrompt('4 budget veg lunches under ₹450 for Block A at 1 PM')">"4 budget veg lunches under ₹450 for Block A at 1 PM"</button>
+              <button class="chip" onclick="usePrompt('3 spicy rolls and 2 lime sodas for 11:30 PM Night Crave')">"3 spicy rolls and 2 lime sodas for 11:30 PM Night Crave"</button>
+              <button class="chip" onclick="usePrompt('5-day dinner plan around ₹100 per meal')">"5-day dinner plan around ₹100 per meal"</button>
+            </div>
+
+            <div class="chat-panel">
+              <div class="chat-messages" id="chatMessages">
+                <div class="chat-bubble ai">
+                  👋 Hi! I'm your <strong>Swiggy AI Concierge</strong> powered by simulated <strong>Swiggy MCP</strong> tools.<br />
+                  Ask me to build a group cart, apply a BudgetBite pass, or split bills for your hostel block.
+                </div>
+              </div>
+              <div class="chat-input-bar">
+                <input type="text" id="aiPromptInput" placeholder="e.g. 4 budget veg lunches under ₹450 for Block A at 1 PM" />
+                <button class="btn btn-purple" id="aiSendBtn">Run MCP</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== PAGE 5: ORDERSURE ========== -->
+    <main id="page-ordersure" class="page">
+      <section class="container section-pad">
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <span class="kicker coral-bg">PAGE 05 • TRUST & RELIABILITY</span>
+              <h2>OrderSure — Missing-Item Protection</h2>
+              <p class="muted"><em>Every Item Matters. Every Order Counts.</em> Report a missing item, upload a photo, and track live resolution via Complaint ID.</p>
+            </div>
+          </div>
+
+          <div class="ordersure-grid">
+            <form id="orderSureForm" class="os-form">
+              <div class="form-group">
+                <label for="osOrderId">Active Pooled Order ID</label>
+                <input type="text" id="osOrderId" value="SWG-CAMPUS-8421" readonly />
+              </div>
+              <div class="form-group">
+                <label for="osMissingItem">Select Missing Item</label>
+                <select id="osMissingItem">
+                  <option value="Chicken Roll (₹150)">Chicken Roll (₹150)</option>
+                  <option value="Veg Mini Biryani (₹105)">Veg Mini Biryani (₹105)</option>
+                  <option value="Lime Soda (₹45)">Lime Soda (₹45)</option>
+                  <option value="Paneer Masala (₹115)">Paneer Masala (₹115)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="osPhoto">Upload Evidence Photo</label>
+                <input type="file" id="osPhoto" accept="image/*" />
+                <img id="osPreview" class="evidence-preview" alt="Uploaded bag evidence" />
+              </div>
+              <div class="form-group">
+                <label>Choose Preferred Resolution</label>
+                <div class="radio-pills">
+                  <label class="radio-pill active">
+                    <input type="radio" name="resolution" value="Instant Refund" checked /> Instant Refund
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="resolution" value="Priority Redelivery" /> Priority Redelivery
+                  </label>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-coral full-width">Submit Missing-Item Report</button>
+            </form>
+
+            <div>
+              <h3 class="sub-heading">Live Complaint History & Tracker</h3>
+              <div id="complaintHistoryList" class="complaint-list">
+                <div class="empty-state">No complaints yet — submit the form to simulate instant tracking.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Slide-out Cart Drawer -->
+    <div class="drawer-overlay" id="cartOverlay">
+      <div class="drawer">
+        <div class="drawer-head">
+          <h3>Your Campus Cart</h3>
+          <button class="close-btn" id="closeCartBtn">✕</button>
+        </div>
+        <div id="cartItemsContainer" class="drawer-body"></div>
+        <div class="drawer-foot">
+          <div class="total-row">
+            <span>Total Payable</span>
+            <strong id="cartTotal">₹0</strong>
+          </div>
+          <button class="btn btn-primary full-width" onclick="checkoutCart()">Confirm & Generate UPI Split Link</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <strong>Swiggy Campus Hub</strong> — Built by <strong>Team LMR</strong> (Rubhavashni LR & Muthamil E), KRCE • Swiggy Food for Thought Challenge 2.0
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
